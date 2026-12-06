@@ -14,11 +14,9 @@
 # limitations under the License.                                           #
 # ======================================================================== #
 
-cmake_minimum_required(VERSION 3.22)
-
-if (POLICY CMP0048)
-  cmake_policy(SET CMP0048 NEW)
-endif()
+# The '...4.2' upper bound opts into all policies known up to CMake 4.2,
+# while still accepting anything from 3.22 on (incl. CMake 4.x).
+cmake_minimum_required(VERSION 3.22...4.2)
 
 project(TinyAMR VERSION 1.4.0 LANGUAGES C CXX)
 
@@ -28,7 +26,7 @@ else()
   SET(TINYAMR_IS_SUBMODULE OFF)
 endif()
 
-if (NOT TINYAMR_IS_SUBPROJECT)
+if (NOT TINYAMR_IS_SUBMODULE)
   if(NOT SET_UP_CONFIGURATIONS_DONE)
     set(SET_UP_CONFIGURATIONS_DONE 1)
 

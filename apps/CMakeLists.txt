@@ -35,13 +35,17 @@ endif()
 # ------------------------------------------------------------------
 # tool for stripping ghost cells (from chombo imported data)
 # ------------------------------------------------------------------
-add_executable(tamrStripGhosts stripGhosts.cpp)
-target_link_libraries(tamrStripGhosts PUBLIC tamr_chombo)
+if (TARGET tamr_chombo)
+  add_executable(tamrStripGhosts stripGhosts.cpp)
+  target_link_libraries(tamrStripGhosts PUBLIC tamr_chombo)
+endif()
 
 
 # ------------------------------------------------------------------
 # tool to compute vel_mag field from UVel, VVel, WVel (chombo)
 # ------------------------------------------------------------------
-add_executable(tamrComputeVelMag computeVelMag.cpp)
-target_link_libraries(tamrComputeVelMag PUBLIC tamr_chombo)
+if (TARGET tamr_chombo)
+  add_executable(tamrComputeVelMag computeVelMag.cpp)
+  target_link_libraries(tamrComputeVelMag PUBLIC tamr_chombo)
+endif()
 
